@@ -61,6 +61,31 @@
   .chg.down{color:var(--red);border-color:rgba(235,87,87,.4);}
   .upd{font-size:13px;color:var(--fog);}
 
+  /* medidores de miedo */
+  .fear{margin-bottom:48px;}
+  .fear .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px;flex-wrap:wrap;}
+  .fear .lbl{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--paper);}
+  .fear .lbl i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);
+    margin-right:10px;box-shadow:0 0 8px rgba(228,242,34,.8);animation:blink 2s infinite;}
+  .fear .fresh{font-family:var(--mono);font-size:11px;color:var(--fog);}
+  .gauges{display:grid;gap:16px;}
+  @media(min-width:640px){.gauges{grid-template-columns:1fr 1fr;}}
+  .gauge{background:var(--carbon);border:1px solid var(--graphite);border-radius:14px;padding:20px;}
+  .gauge .gtitle{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--fog);margin-bottom:12px;}
+  .gauge .gval{font-size:40px;font-weight:500;color:var(--paper);letter-spacing:-0.022em;line-height:1;}
+  .gauge .gval small{font-size:16px;color:var(--fog);}
+  .gauge .glabel{font-size:15px;font-weight:500;margin:8px 0 16px;}
+  .gauge .glabel.fear{color:var(--red);}
+  .gauge .glabel.neutral{color:var(--mist);}
+  .gauge .glabel.greed{color:var(--green);}
+  .gbar{position:relative;height:10px;border-radius:9999px;
+    background:linear-gradient(90deg,#f47070 0%,#f47070 25%,#e4f222 50%,#3fb950 75%,#3fb950 100%);}
+  .gbar .mark{position:absolute;top:-4px;width:4px;height:18px;background:var(--paper);
+    border-radius:2px;transform:translateX(-50%);box-shadow:0 0 6px rgba(0,0,0,.8);transition:left .5s ease;}
+  .gscale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--ash);margin-top:8px;}
+  .gauge .gsub{font-size:13px;color:var(--fog);margin-top:14px;line-height:1.6;}
+  .gauge .gsrc{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ash);margin-top:10px;}
+
   .disc{border-top:1px solid var(--graphite);border-bottom:1px solid var(--graphite);
     padding:14px 0;font-size:13px;color:var(--fog);margin-bottom:40px;line-height:1.6;}
   .disc b{color:var(--mist);font-weight:500;}
@@ -121,7 +146,7 @@
 
 <div class="wrap">
   <div class="hero">
-    <div class="eyebrow">BTC · ETH · USDT · USDC · BNB · SOL / USD <b>·</b> COINGECKO <b>·</b> ACTUALIZACIÓN 60S</div>
+    <div class="eyebrow">BTC · ETH · USDT · USDC · BNB · SOL · S&amp;P 500 / USD <b>·</b> COINGECKO + YAHOO <b>·</b> ACTUALIZACIÓN 60S</div>
     <div class="prices">
       <div class="pblock">
         <div class="sym"><img class="coinlogo" src="data:image/png;base64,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" alt="">BITCOIN</div>
@@ -153,11 +178,44 @@
         <div class="price" id="solPrice">—</div>
         <div class="pricerow"><span class="chg" id="solChange">—</span></div>
       </div>
+      <div class="pblock">
+        <div class="sym">S&amp;P 500</div>
+        <div class="price" id="spxPrice">—</div>
+        <div class="pricerow"><span class="chg" id="spxChange">—</span></div>
+      </div>
     </div>
     <div class="pricerow" style="margin-top:14px"><span class="upd" id="btcSub">conectando…</span></div>
   </div>
 
   <div class="disc"><b>Nota de instrumento:</b> esto no predice precios ni es consejo financiero. Muestra en vivo lo que está moviendo el mercado — el mercado decide.</div>
+
+  <div class="fear">
+    <div class="head">
+      <div class="lbl"><i></i>MEDIDOR DE MIEDO — EN VIVO</div>
+      <div class="fresh" id="fearFresh">conectando…</div>
+    </div>
+    <div class="gauges">
+      <div class="gauge">
+        <div class="gtitle">ACCIONES EEUU · CNN FEAR &amp; GREED</div>
+        <div class="gval"><span id="cnnVal">—</span><small> / 100</small></div>
+        <div class="glabel" id="cnnLabel">—</div>
+        <div class="gbar"><div class="mark" id="cnnMark" style="left:50%"></div></div>
+        <div class="gscale"><span>0 · MIEDO EXTREMO</span><span>50 · NEUTRAL</span><span>100 · CODICIA EXTREMA</span></div>
+        <div class="gsub" id="cnnSub">conectando…</div>
+        <div class="gsrc">FUENTE: CNN · SE ACTUALIZA 1 VEZ AL DÍA (CIERRE)</div>
+      </div>
+      <div class="gauge">
+        <div class="gtitle">CRIPTO · FEAR &amp; GREED INDEX</div>
+        <div class="gval"><span id="cryptoVal">—</span><small> / 100</small></div>
+        <div class="glabel" id="cryptoLabel">—</div>
+        <div class="gbar"><div class="mark" id="cryptoMark" style="left:50%"></div></div>
+        <div class="gscale"><span>0 · MIEDO EXTREMO</span><span>50 · NEUTRAL</span><span>100 · CODICIA EXTREMA</span></div>
+        <div class="gsub" id="cryptoSub">conectando…</div>
+        <div class="gsrc">FUENTE: ALTERNATIVE.ME · SE ACTUALIZA 1 VEZ AL DÍA</div>
+      </div>
+    </div>
+    <div class="src" style="font-size:12px;color:var(--ash);margin-top:12px;line-height:1.6;">0–24 miedo extremo · 25–44 miedo · 45–55 neutral · 56–75 codicia · 76–100 codicia extrema. El de acciones mide el mercado de EEUU (S&amp;P 500, volatilidad, volumen y otros 7 indicadores de CNN); el de cripto mide Bitcoin y las criptos grandes (volatilidad, volumen, redes sociales y tendencias). No son lo mismo: pueden ir en direcciones opuestas.</div>
+  </div>
 
   <div class="news">
     <div class="head">
@@ -174,7 +232,7 @@
   </div>
 
   <footer>
-    <div class="mono">FUENTES — COINGECKO · COINTELEGRAPH · COINDESK · COINMARKETCAP</div>
+    <div class="mono">FUENTES — COINGECKO · YAHOO FINANCE · CNN · ALTERNATIVE.ME · COINTELEGRAPH · COINDESK · COINMARKETCAP</div>
     Precio y titulares en vivo, actualizados cada 60 segundos.<br>
     Hecho con fines educativos.
   </footer>
@@ -216,6 +274,93 @@ async function precio(){
     : 'Sin conexión — referencia del 9-oct-2026';
 }
 precio(); setInterval(precio, 60000);
+
+// --- S&P 500 en vivo (Yahoo, con fallback por allorigins porque Yahoo
+// no permite leerlo directo desde el navegador) ---
+async function spx(){
+  const url = 'https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=1d&interval=1d';
+  const urls = [url, 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url)];
+  for (const u of urls) {
+    try {
+      const r = await fetch(u);
+      if (!r.ok) continue;
+      const j = await r.json();
+      const m = j && j.chart && j.chart.result && j.chart.result[0] && j.chart.result[0].meta;
+      if (!m || m.regularMarketPrice == null) continue;
+      const p = document.getElementById('spxPrice');
+      const c = document.getElementById('spxChange');
+      p.textContent = Math.round(m.regularMarketPrice).toLocaleString('en-US');
+      const ch = m.regularMarketChangePercent || 0;
+      c.textContent = (ch >= 0 ? '▲ +' : '▼ ') + ch.toFixed(2) + '% · HOY';
+      c.className = 'chg ' + (ch >= 0 ? 'up' : 'down');
+      return;
+    } catch(e){}
+  }
+  document.getElementById('spxPrice').textContent = '—';
+  document.getElementById('spxChange').textContent = '—';
+}
+spx(); setInterval(spx, 60000);
+
+// --- medidores de miedo ---
+// 0-24 miedo extremo · 25-44 miedo · 45-55 neutral · 56-75 codicia · 76-100 codicia extrema.
+function fearLabel(v){
+  if (v <= 24) return ['MIEDO EXTREMO', 'fear'];
+  if (v <= 44) return ['MIEDO', 'fear'];
+  if (v <= 55) return ['NEUTRAL', 'neutral'];
+  if (v <= 75) return ['CODICIA', 'greed'];
+  return ['CODICIA EXTREMA', 'greed'];
+}
+function paintGauge(pref, v, label){
+  document.getElementById(pref + 'Val').textContent = Math.round(v);
+  const l = document.getElementById(pref + 'Label');
+  l.textContent = label || fearLabel(v)[0];
+  l.className = 'glabel ' + fearLabel(v)[1];
+  document.getElementById(pref + 'Mark').style.left = Math.max(0, Math.min(100, v)) + '%';
+}
+async function miedo(){
+  // Cripto: alternative.me, API libre sin clave, 1 valor por día.
+  try {
+    const r = await fetch('https://api.alternative.me/fng/?limit=2');
+    if (r.ok) {
+      const j = await r.json();
+      const d = j && j.data;
+      if (d && d[0]) {
+        const v = Number(d[0].value);
+        paintGauge('crypto', v);
+        document.getElementById('cryptoSub').textContent =
+          'Ayer: ' + (d[1] ? d[1].value + ' · ' + d[1].value_classification : '—');
+      }
+    }
+  } catch(e){}
+  // Acciones EEUU: CNN Fear & Greed, endpoint no oficial que usa su propia
+  // página. Desde el navegador puede devolver 418 si CNN lo bloquea; en ese
+  // caso el medidor queda en "—" y reintenta a los 60 s.
+  try {
+    const r = await fetch('https://production.dataviz.cnn.io/index/fearandgreed/graphdata');
+    if (r.ok) {
+      const j = await r.json();
+      const f = j && j.fear_and_greed;
+      if (f && f.score != null) {
+        const v = Number(f.score);
+        paintGauge('cnn', v);
+        document.getElementById('cnnSub').textContent =
+          'Cierre anterior: ' + Math.round(f.previous_close) +
+          ' · hace 1 semana: ' + Math.round(f.previous_1_week) +
+          ' · hace 1 mes: ' + Math.round(f.previous_1_month);
+      }
+    }
+  } catch(e){}
+  const ok = document.getElementById('cryptoVal').textContent !== '—' ||
+    document.getElementById('cnnVal').textContent !== '—';
+  document.getElementById('fearFresh').textContent = ok
+    ? 'ACTUALIZADO ' + new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })
+    : 'SIN CONEXIÓN — reintentando…';
+  if (document.getElementById('cryptoVal').textContent === '—')
+    document.getElementById('cryptoSub').textContent = 'Sin conexión — reintentando…';
+  if (document.getElementById('cnnVal').textContent === '—')
+    document.getElementById('cnnSub').textContent = 'Sin conexión — reintentando…';
+}
+miedo(); setInterval(miedo, 60000);
 
 // --- titulares en vivo (cada 60s) ---
 const RSS_URL = 'https://cointelegraph.com/rss';
